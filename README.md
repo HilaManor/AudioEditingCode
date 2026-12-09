@@ -32,6 +32,8 @@ This repository contains the official code release for ***Zero-Shot Unsupervised
 
 ## Change Log
 
+**2026-12-09**: Added a Google Colab notebook for [text-based editing](https://colab.research.google.com/drive/1GfN4_fV3TMY2p8IK9mMXsE_uj3m3hguH) and [unsupervised editing](https://colab.research.google.com/drive/1gii628c8vE4AfDDgF-I3AlktJ4Nr8TAi).
+
 **2024-10-12**: Added support for text-based editing using [Stable Audio Open 1.0](https://huggingface.co/stabilityai/stable-audio-open-1.0)!
 
 - Wasn't trained only on music, so results might vary. You can change the loaded checkpoint to finetuned models on music in `models.py:StableAudWrapper`.
@@ -64,6 +66,8 @@ Use `python main_run.py --help` for all options.
 
 use `--mode ddim` to run DDIM inversion and editing (note that for plain DDIM Inversion `--tstart` must be equal to `num_diffusion_steps` (by default set to `200`)).
 
+You can try it out immediately in our [Hugging Face space](https://huggingface.co/spaces/hilamanor/audioEditing) or [Colab notebook](https://colab.research.google.com/drive/1GfN4_fV3TMY2p8IK9mMXsE_uj3m3hguH).
+
 ### Unsupervised Editing
 
 First extract the PCs for your wanted timesteps:
@@ -88,6 +92,8 @@ Changing `--evals_pt` to empty will try to get the eigenvalues from the extracte
 Use `python main_pc_extract_inv.py --help` and `python main_pc_apply_drift.py --help` for all options.
 
 To recreate the random vectors baseline, use `--rand_v`.  Image samples can be recreated using `images_pc_extract_inv.py` and `images_pc_apply_drift.py`.
+
+You can try it out in our [Colab notebook](https://colab.research.google.com/drive/1gii628c8vE4AfDDgF-I3AlktJ4Nr8TAi).
 
 ### SDEdit
 
